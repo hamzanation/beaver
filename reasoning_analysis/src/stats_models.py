@@ -73,8 +73,18 @@ def build_master_table(sample=None):
     move_props = move_props.rename(columns={m: f"move_{m}_rate" for m in mt.MOVES})
     move_props = move_props[["model", "instance_id"] + MOVE_FEATURES]
 
+    # Problem difficulty, leave-one-out: the share of the OTHER five models that solved
+    # this problem (all attempted rows, not only traced ones). Excluding the row's own
+    # model keeps its outcome out of its own covariate.
+    all_rows = pd.DataFrame(rows)[["model", "instance_id", "correct"]]
+    all_rows["correct"] = all_rows["correct"].astype(int)
+    n_solved = all_rows.groupby("instance_id")["correct"].transform("sum")
+    n_models = all_rows.groupby("instance_id")["correct"].transform("count")
+    all_rows["others_solved"] = (n_solved - all_rows["correct"]) / (n_models - 1).clip(lower=1)
+
     base = pd.DataFrame([r for r in rows if r["has_reasoning_trace"]])
     base = base[["model", "instance_id", "brand", "size_tier", "correct", "completion_tokens", "run_name"]]
+    base = base.merge(all_rows[["model", "instance_id", "others_solved"]], on=["model", "instance_id"], how="left")
 
     df = base.merge(lex, on=["model", "instance_id"], how="left", suffixes=("", "_lex"))
     df = df.merge(traj[["model", "instance_id"] + TRAJECTORY_FEATURES + ["n_sentences"]],
@@ -134,6 +144,20 @@ def _fit_correctness_gee(df, feature):
                                   family=Binomial(), cov_struct=Exchangeable())
         result = model.fit()
     return result, sub, used
+
+
+def _fit_correctness_gee_difficulty(df, feature):
+    """Same as _fit_correctness_gee, plus leave-one-out problem difficulty
+    (`others_solved`), so a style feature isn't credited for what difficulty explains."""
+    sub = df.dropna(subset=[feature, "brand", "size_tier", "correct_int", "instance_id", "others_solved"])
+    terms, used = _brand_size_terms(sub)
+    formula = f"correct_int ~ {feature} + others_solved" + ("".join(f" + {t}" for t in terms))
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        model = GEE.from_formula(formula, groups="instance_id", data=sub,
+                                  family=Binomial(), cov_struct=Exchangeable())
+        result = model.fit()
+    return result, sub, used + ["others_solved"]
 
 
 def _bootstrap_ci(df, feature, fit_fn, term, n_boot=200, random_state=42):
@@ -214,13 +238,14 @@ def run_mixed_effects_battery(df, features=None, n_boot=200):
     return result_df
 
 
-def run_correctness_battery(df, features=None, n_boot=200, label=""):
+def run_correctness_battery(df, features=None, n_boot=200, label="", control_difficulty=False):
     features = features or ALL_FEATURES
+    fit_fn = _fit_correctness_gee_difficulty if control_difficulty else _fit_correctness_gee
     rows = []
     for feat in features:
         if feat not in df.columns:
             continue
-        result, sub, used = _fit_correctness_gee(df, feat)
+        result, sub, used = fit_fn(df, feat)
         if result is None or feat not in result.params.index:
             print(f"  (skip{' ' + label if label else ''}) {feat}: not estimable")
             continue
@@ -232,7 +257,7 @@ def run_correctness_battery(df, features=None, n_boot=200, label=""):
         if pd.isna(coef):
             print(f"  WARNING{' ' + label if label else ''}: {feat} did not converge to a usable "
                   f"coefficient (NaN) -- likely too little variation in this subset; kept as NaN, not dropped")
-        lo, hi = _bootstrap_ci(df, feat, _fit_correctness_gee, feat, n_boot=n_boot)
+        lo, hi = _bootstrap_ci(df, feat, fit_fn, feat, n_boot=n_boot)
         rows.append({"feature": feat, "coef": coef, "pvalue": pval, "ci_low": lo, "ci_high": hi,
                      "n_obs": int(result.nobs), "subset": label or "all", "covariates_used": ",".join(used)})
         print(f"  fit{' ' + label if label else ''}: {feat} (n={int(result.nobs)})")

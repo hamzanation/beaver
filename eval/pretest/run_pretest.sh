@@ -33,7 +33,7 @@ EVAL_DIR="$(cd "${PRETEST_DIR}/.." && pwd)"
 # 1. Generate (15 calls) + unify, via the normal fewshot pipeline
 bash "${EVAL_DIR}/fewshot/run.sh" --model "$MODEL" --dataset dw --setting "$SETTING" \
     --ids_file "${PRETEST_DIR}/pretest_ids.json" --tag pretest
-RUN_NAME=$(ls -td "${EVAL_DIR}"/unified-output/fewshot/"${MODEL}"-beaver-dw-setting"${SETTING}"-pretest-log-* | head -1 | xargs basename)
+RUN_NAME=$(basename "$(ls -td "${EVAL_DIR}"/unified-output/fewshot/"${MODEL}"-beaver-dw-setting"${SETTING}"-pretest-log-* | head -1)")
 
 # 2. Keep pre-test runs out of the top-level results the analysis scripts scan
 mkdir -p "${EVAL_DIR}/unified-output/fewshot/pretest"

@@ -1,3 +1,4 @@
+import html
 import json
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -84,7 +85,7 @@ Do NOT include any extra keys. Do NOT include markdown. Do NOT include code bloc
 Now evaluate.
 """
 
-def evaluate_single_entry(sql_fn: Path, gold_data, chat_client: GPTChat, output_dir: Path):
+def evaluate_single_entry(sql_fn: Path, gold_data, chat_client: GPTChat, output_dir: Path, unescape=False):
     result = {
         "sql_fn": str(sql_fn),
         "status": "error",
@@ -94,6 +95,7 @@ def evaluate_single_entry(sql_fn: Path, gold_data, chat_client: GPTChat, output_
         "extraction_output": None,
         "decomp_output": None,
         "judge_usage": None,
+        "judge_model": chat_client.model,
     }
 
     try:
@@ -113,6 +115,8 @@ def evaluate_single_entry(sql_fn: Path, gold_data, chat_client: GPTChat, output_
         # Read Generated SQL
         with open(sql_fn, "r") as f:
             generated_sql = f.read().strip()
+        if unescape:  # matches the corrected labels (summary_ex_acc_sanitized.json); no gold SQL contains an entity
+            generated_sql = html.unescape(generated_sql)
 
         decomp_output = None
         if not reference_sqls or len(reference_sqls) == 0:
@@ -150,10 +154,10 @@ def evaluate_single_entry(sql_fn: Path, gold_data, chat_client: GPTChat, output_
 
     return result
 
-def run_evaluation_task(sql_fn, gold_data, model, output_dir):
+def run_evaluation_task(sql_fn, gold_data, model, output_dir, unescape=False):
     try:
         chat_client = GPTChat(model=model)
-        return evaluate_single_entry(sql_fn, gold_data, chat_client, output_dir)
+        return evaluate_single_entry(sql_fn, gold_data, chat_client, output_dir, unescape)
     except Exception as e:
         return {"status": f"init_exception: {e}"}
 
@@ -163,6 +167,10 @@ def main():
     parser.add_argument("--dataset", type=str)
     parser.add_argument("--model", type=str, default="gpt-5-mini", help="LLM model to use")
     parser.add_argument("--num_workers", type=int, default=40, help="Number of parallel workers")
+    parser.add_argument("--out_name", type=str, default="subtask_eval",
+                        help="Cache dir name inside input_dir; summary goes to summary_<out_name>.json (default keeps the old names)")
+    parser.add_argument("--unescape", action="store_true", help="html-unescape generated SQL before judging")
+    parser.add_argument("--limit", type=int, default=None, help="Only judge the first N SQLs (smoke test)")
     args = parser.parse_args()
     
     gold_file = f'../data/{args.dataset}/dev.json'
@@ -170,10 +178,10 @@ def main():
     gold_data = {q['id']: q for q in gold_data}
     
     generated_sql_dir = Path(args.input_dir) / 'generated'
-    generated_sql_fns = sorted(generated_sql_dir.glob('*.sql'))
+    generated_sql_fns = sorted(generated_sql_dir.glob('*.sql'))[:args.limit]
     print(f"Found {len(generated_sql_fns)} generated SQLs to evaluate")
     
-    output_dir = Path(args.input_dir) / 'subtask_eval'
+    output_dir = Path(args.input_dir) / args.out_name
     output_dir.mkdir(exist_ok=True)
 
     results = []
@@ -186,7 +194,7 @@ def main():
     
     with ThreadPoolExecutor(max_workers=args.num_workers) as executor:
         futures = [
-            executor.submit(run_evaluation_task, generated_sql_fn, gold_data, args.model, output_dir)
+            executor.submit(run_evaluation_task, generated_sql_fn, gold_data, args.model, output_dir, args.unescape)
             for generated_sql_fn in generated_sql_fns
         ]
         for f in futures:
@@ -233,6 +241,8 @@ def main():
     }
 
     summary = {
+        "judge_model": args.model,
+        "unescaped": args.unescape,
         "total_questions": len(results),
         "total_valid_questions": len(valid_results),
         "total_valid_questions_with_query_decomposition": len(valid_results_with_decomp),
@@ -240,7 +250,7 @@ def main():
         **judge_metrics,
     }
     
-    summary_path = Path(args.input_dir) / "summary_subtasks.json"
+    summary_path = Path(args.input_dir) / ("summary_subtasks.json" if args.out_name == "subtask_eval" else f"summary_{args.out_name}.json")
     write_json(summary, summary_path)
 
     print(f"\nEvaluation Complete.")

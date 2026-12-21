@@ -1,0 +1,108 @@
+\begin{thebibliography}{16}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[{Benjamini and Hochberg(1995)}]{benjamini1995controlling}
+Yoav Benjamini and Yosef Hochberg. 1995.
+\newblock Controlling the false discovery rate: A practical and powerful
+  approach to multiple testing.
+\newblock \emph{Journal of the Royal Statistical Society: Series B
+  (Methodological)}, 57(1):289--300.
+
+\bibitem[{Chen et~al.(2024)Chen, Yang, Li, Wenz, Zhang, Tatbul, Cafarella,
+  Demiralp, and Stonebraker}]{chen2024beaver}
+Peter~Baile Chen, Devin Yang, Weiyue Li, Fabian Wenz, Yi~Zhang, Nesime Tatbul,
+  Michael Cafarella, {\c{C}}a{\u{g}}atay Demiralp, and Michael Stonebraker.
+  2024.
+\newblock {BEAVER}: an enterprise benchmark for text-to-{SQL}.
+\newblock \emph{arXiv preprint arXiv:2409.02038}.
+
+\bibitem[{Chen et~al.(2025)Chen, Benton et~al.}]{chen2025reasoning}
+Yanda Chen, Joe Benton, et~al. 2025.
+\newblock Reasoning models don't always say what they think.
+\newblock \emph{arXiv preprint arXiv:2505.05410}.
+
+\bibitem[{Gandhi et~al.(2025)Gandhi, Chakravarthy, Singh, Lile, and
+  Goodman}]{gandhi2025cognitive}
+Kanishk Gandhi, Ayush Chakravarthy, Anikait Singh, Nathan Lile, and Noah~D.
+  Goodman. 2025.
+\newblock Cognitive behaviors that enable self-improving reasoners, or, four
+  habits of highly effective {STaRs}.
+\newblock In \emph{Conference on Language Modeling}.
+
+\bibitem[{Kim et~al.(2025)Kim, Garg, Peng, and Garg}]{kim2025correlated}
+Elliot~Myunghoon Kim, Avi Garg, Kenny Peng, and Nikhil Garg. 2025.
+\newblock Correlated errors in large language models.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of \emph{PMLR}, pages 30038--30066.
+
+\bibitem[{Lanham et~al.(2023)}]{lanham2023measuring}
+Tamera Lanham et~al. 2023.
+\newblock Measuring faithfulness in chain-of-thought reasoning.
+\newblock \emph{arXiv preprint arXiv:2307.13702}.
+
+\bibitem[{Laurer et~al.(2023)Laurer, van Atteveldt, Casas, and
+  Welbers}]{laurer2023building}
+Moritz Laurer, Wouter van Atteveldt, Andreu Casas, and Kasper Welbers. 2023.
+\newblock Building efficient universal classifiers with natural language
+  inference.
+\newblock \emph{arXiv preprint arXiv:2312.17543}.
+
+\bibitem[{Lei et~al.(2025)}]{lei2025spider}
+Fangyu Lei et~al. 2025.
+\newblock Spider 2.0: Evaluating language models on real-world enterprise
+  text-to-{SQL} workflows.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Li et~al.(2023)Li, Hui et~al.}]{li2023bird}
+Jinyang Li, Binyuan Hui, et~al. 2023.
+\newblock Can {LLM} already serve as a database interface? a {BIg} bench for
+  large-scale database grounded text-to-{SQLs}.
+\newblock In \emph{Advances in Neural Information Processing Systems (Datasets
+  and Benchmarks Track)}.
+
+\bibitem[{Liang and Zeger(1986)}]{liang1986longitudinal}
+Kung-Yee Liang and Scott~L. Zeger. 1986.
+\newblock Longitudinal data analysis using generalized linear models.
+\newblock \emph{Biometrika}, 73(1):13--22.
+
+\bibitem[{Liu et~al.(2024)}]{liu2024survey}
+Xinyu Liu et~al. 2024.
+\newblock A survey of text-to-{SQL} in the era of {LLMs}: Where are we, and
+  where are we going?
+\newblock \emph{arXiv preprint arXiv:2408.05109}.
+
+\bibitem[{Marjanovi{\'c} et~al.(2026)Marjanovi{\'c}, Patel
+  et~al.}]{marjanovic2026thoughtology}
+Sara~Vera Marjanovi{\'c}, Arkil Patel, et~al. 2026.
+\newblock {DeepSeek-R1} thoughtology: Let's think about {LLM} reasoning.
+\newblock \emph{Transactions on Machine Learning Research}.
+
+\bibitem[{Monroe et~al.(2008)Monroe, Colaresi, and Quinn}]{monroe2008fightin}
+Burt~L. Monroe, Michael~P. Colaresi, and Kevin~M. Quinn. 2008.
+\newblock Fightin' words: Lexical feature selection and evaluation for
+  identifying the content of political conflict.
+\newblock \emph{Political Analysis}, 16(4):372--403.
+
+\bibitem[{Turpin et~al.(2023)Turpin, Michael, Perez, and
+  Bowman}]{turpin2023language}
+Miles Turpin, Julian Michael, Ethan Perez, and Samuel~R. Bowman. 2023.
+\newblock Language models don't always say what they think: Unfaithful
+  explanations in chain-of-thought prompting.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Xiao et~al.(2024)Xiao, Liu, Zhang, Muennighoff, Lian, and
+  Nie}]{xiao2024cpack}
+Shitao Xiao, Zheng Liu, Peitian Zhang, Niklas Muennighoff, Defu Lian, and
+  Jian-Yun Nie. 2024.
+\newblock {C-Pack}: Packed resources for general {Chinese} embeddings.
+\newblock In \emph{Proceedings of the 47th International ACM SIGIR Conference
+  on Research and Development in Information Retrieval}, pages 641--649.
+
+\bibitem[{Zhou et~al.(2023)Zhou, Jurafsky, and Hashimoto}]{zhou2023navigating}
+Kaitlyn Zhou, Dan Jurafsky, and Tatsunori Hashimoto. 2023.
+\newblock Navigating the grey area: How expressions of uncertainty and
+  overconfidence affect language models.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing}, pages 5506--5524.
+
+\end{thebibliography}

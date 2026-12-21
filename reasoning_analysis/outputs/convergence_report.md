@@ -1,3 +1,5 @@
+> **Correction (2026-11-11).** Both vendors' traces are API *summaries*, not raw reasoning: Anthropic is called with `display="summarized"` and OpenAI with `reasoning.summary="auto"`. Where this report says "raw" vs. "summarized" (`is_summary`, `raw_only`), read it as "plain prose" vs. "bold-header bulleted format". That is a difference in output style, not verbatim vs. summarized thinking. Numbers here predate the corrected-label re-run (HTML entities unescaped, Haiku 4.5 re-run at 16k tokens). The current numbers are in `tables/` and `papers/intial_writeup/acl.tex`. Slide figure fig_D still uses as-scored labels.
+
 # Answer convergence: same answers, same mistakes, same reasoning?
 
 *2026-10-09. Companion to `report.md` / `report_with_figures.md` (Figures 1–14); this

@@ -42,9 +42,10 @@ LIMIT_ARGS=""
 if [ -n "$LIMIT" ]; then
     LIMIT_ARGS="--limit $LIMIT"
 fi
-IDS_ARGS=""
+# Array, not a string: the absolute path can contain spaces (e.g. a Windows user folder).
+IDS_ARGS=()
 if [ -n "$IDS_FILE" ]; then
-    IDS_ARGS="--ids_file $(cd "$(dirname "$IDS_FILE")" && pwd)/$(basename "$IDS_FILE")"
+    IDS_ARGS=(--ids_file "$(cd "$(dirname "$IDS_FILE")" && pwd)/$(basename "$IDS_FILE")")
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -91,7 +92,8 @@ python execute.py \
     --output_dir "$OUTPUT_DIR" \
     --q_fn "dev_sampled" \
     $HINTS \
-    $LIMIT_ARGS \n    $IDS_ARGS
+    $LIMIT_ARGS \
+    "${IDS_ARGS[@]}"
 
 echo ""
 echo ""

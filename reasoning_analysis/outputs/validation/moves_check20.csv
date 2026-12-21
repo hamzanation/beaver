@@ -1,0 +1,21 @@
+check_id,source,instance_id,sentence,human_label
+c01,model,dw_2293,"But the user question says > 20 reserved materials, not > 10.",self_correct
+c02,model,dw_4351,"I'm wondering whether we need exactly four CTEs, particularly with the inner nested ones.",meta_format
+c03,model,dw_1970,"I realize the question actually refers to Physics (Course 8), departments with more than 10 subjects, and rooms with area over 100, so I'm setting aside the earlier Math/18/5/40 mismatch.",plan
+c04,model,dw_3901,"The developer mentioned that adding another CTE might be acceptable, even if it's not typical for this context.",meta_format
+c05,model,dw_2293,"Now I'm combining subq1 and subq2 into a third subquery that pulls department totals alongside subject details and enrollment figures, rounding the reserved materials count.",execute
+c06,human,dw_3298,Now for the final SELECT I join the two on department name and order the columns as expected.,execute
+c07,model,dw_4610,The query looks solid now.,verify
+c08,model,dw_4155,That seems to work fine for me!,verify
+c09,human,dw_1795,"In addition to this unit information, I am asked for enrollment information for each department in the school of engineering save for management that both grants degrees and hasa total student enrollment over 50.",restate
+c10,model,dw_2097,I'm pondering whether I can use a Common Table Expression (CTE) in a subquery.,meta_format
+c11,model,dw_1948,"wait, the instruction says to combine subq1 and subq2 into outer_cte, and output that - no need for a separate final SELECT, the outer_cte itself",self_correct
+c12,model,dw_5668,"I need to ask for the minimum CIP and total number of departments, specifically for Mechanical Engineering, grouped by admin name.",restate
+c13,model,dw_4413,This structure handles the filtering and aggregation correctly across both CTEs.,verify
+c14,model,dw_2097,"As for subquery two, it's straightforward but surprises me since the original question lacks an overall average condition.",meta_format
+c15,model,dw_4610,"I'm worried about duplicate rows from joining on SUBJECT_TITLE alone since SUBJECT_OFFERED_SUMMARY could have multiple entries per title—really I should join on SUBJECT_ID for accuracy, but subq3 doesn't carry that field through, so I need to find a workaround like adding a distinct or aggregation.",self_correct
+c16,model,dw_4101,"I need to focus on the exact wording of the query: ""For each department name and its corresponding organization key, provide the number of organizations...""",plan
+c17,model,dw_4588,I need to be careful to avoid duplication when joining space units since that can distort my data.,plan
+c18,model,dw_4061,JOIN COURSE_CATALOG_SUBJECT_OFFERED ccso ON at.TERM_CODE = ccso.EFFECTIVE_TERM_CODE,execute
+c19,human,dw_3298,"For the first CTE, I will get the regular term mathematics information along with the total units over the next two subjects.",hypothesize
+c20,human,dw_104,"This will get filtered on the 2022 year, the department code of 18 and the name of 'Mathematics'.",plan

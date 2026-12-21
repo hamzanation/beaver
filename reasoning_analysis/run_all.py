@@ -396,7 +396,11 @@ def run_stats(sample, n_boot=200):
     df_raw = df[df["is_summary"] == False]  # noqa: E712 (pandas boolean column comparison)
     correctness_raw = sm.run_correctness_battery(df_raw, n_boot=n_boot, label="raw_only")
 
-    correctness_combined = pd.concat([correctness_all, correctness_raw], ignore_index=True)
+    print("Correctness battery, controlling for problem difficulty (leave-one-out share of other models correct)...")
+    correctness_diff = sm.run_correctness_battery(df, n_boot=n_boot, label="difficulty_controlled",
+                                                  control_difficulty=True)
+
+    correctness_combined = pd.concat([correctness_all, correctness_raw, correctness_diff], ignore_index=True)
     correctness_combined.to_csv(TABLES / "correctness_results.csv", index=False)
     print(f"  wrote outputs/tables/correctness_results.csv ({len(correctness_combined)} rows)")
 
@@ -479,7 +483,7 @@ def run_convergence():
     # Every ATTEMPTED instance, not just traced ones: answer agreement doesn't need a
     # trace; the trace-similarity metrics are simply NaN where one is missing.
     rows, _models = dl.load_model_instances()
-    master = pd.DataFrame(rows)[["model", "instance_id", "run_name", "correct", "has_reasoning_trace"]]
+    master = pd.DataFrame(rows)[["model", "instance_id", "run_name", "run_dir", "correct", "has_reasoning_trace"]]
 
     store = np.load(emb_path)
     trace_emb = {}

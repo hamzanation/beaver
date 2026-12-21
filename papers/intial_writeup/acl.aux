@@ -1,0 +1,66 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{chen2024beaver}
+\citation{chen2024beaver}
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\newlabel{sec:design}{{2}{1}{Study Design}{section.2}{}}
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:runs-hints}{{1}{2}{Study 1 runs (prompt augmentation). Qwen2.5-Coder-14B is used only as a held-out run for the pre-test (Section~\ref {sec:predict})}{table.caption.3}{}}
+\newlabel{sec:corrections}{{2.4}{2}{Scoring corrections}{subsection.2.4}{}}
+\newlabel{tab:runs-reasoning}{{2}{2}{Study 2 runs (reasoning), all at S2. Traces: of 100 attempted problems, the number with a captured reasoning trace. Only 47 problems have a trace from all six models}{table.caption.4}{}}
+\newlabel{sec:format}{{2.5}{2}{Traces}{subsection.2.5}{}}
+\newlabel{sec:performance}{{3}{2}{Performance}{section.3}{}}
+\newlabel{fig:accuracy}{{1}{3}{Execution accuracy on 100 \texttt {dw} questions; whiskers are 95\% Wilson intervals. (a) Study 1: hints help every model. (b) Study 2, at S2: correcting two harness problems moves Haiku 4.5, Luna and Sol, and restores a within-vendor ordering by tier}{figure.caption.5}{}}
+\newlabel{tab:subtasks}{{3}{4}{Subtask scores of the final queries, averaged over each study's models, with the range of their execution accuracy. The left three columns were judged at the time with \texttt {gpt-5.5-mini}. The right two re-judge Study 1's S2 queries and all of Study 2 with \texttt {gpt-6-luna}. DK: domain knowledge. Decomposition is the judge's 0--5 score divided by 5. $^\ast $Our recomputation on the 57 problems with gold domain knowledge (\texttt {subtask\_table.py})}{table.caption.10}{}}
+\newlabel{sec:predict}{{4}{4}{Cost and a Small Pre-test}{section.4}{}}
+\newlabel{tab:cost}{{4}{4}{Cost per correct answer (USD), Study 1 models, 100 questions per run. Run cost at S2 ranges from \$1.25 (Haiku 4.5) to \$15.39 (GPT-5.5)}{table.caption.12}{}}
+\newlabel{tab:cost2}{{5}{4}{Study 2 cost at S2, 100 questions per run. Out tok.: mean output tokens per question, including hidden reasoning}{table.caption.14}{}}
+\newlabel{fig:pretest}{{2}{5}{Pre-test estimate against full-run accuracy. Filled points are the 13 held-out Study 1 runs, coloured by setting; hollow points are the six Study 2 runs used to build the pre-test. The dashed line is perfect agreement, and grey lines mark the 10\% readiness threshold}{figure.caption.17}{}}
+\newlabel{tab:ladder}{{6}{6}{Pre-test questions correct out of 15, with the estimated full-run accuracy (\%) in parentheses; at S2 the parenthesis is the measured full-run accuracy. Ready requires $\ge $3. $^\dagger $Also flagged by the execution-failure check; see text}{table.caption.21}{}}
+\newlabel{sec:convergence}{{5}{6}{Where Models Converge}{section.5}{}}
+\newlabel{tab:failures}{{7}{6}{Outcomes of 100 problems at S2 (corrected labels, Haiku 4.5 re-run). Rows: right columns, wrong row count. Vals: wrong values. Cols: wrong columns. Empty: empty result. Fail: execution error, timeout, or no prediction}{table.caption.23}{}}
+\newlabel{fig:groups}{{3}{7}{Outcome of each model on each problem at S2 (columns ordered by number of models correct). Wrong results are shaded by how many models returned that identical result set}{figure.caption.22}{}}
+\newlabel{fig:shared}{{4}{7}{Of problems where both models are wrong and both queries run, the share returning the same wrong result. Outlined cells are same-vendor pairs}{figure.caption.24}{}}
+\citation{monroe2008fightin}
+\citation{xiao2024cpack}
+\citation{laurer2023building}
+\newlabel{fig:contrasts}{{5}{8}{Within-problem differences in similarity between model pairs. Points are means over problems and bars are 95\% bootstrap intervals; $n$ is the number of contributing problems}{figure.caption.25}{}}
+\newlabel{fig:cases}{{6}{8}{Move mixes on two problems. Left: six correct answers reached with traces of 2 to 68 sentences. Right: all six models are wrong, five with an identical result}{figure.caption.26}{}}
+\newlabel{sec:reasoning}{{6}{8}{Reasoning Traces}{section.6}{}}
+\citation{liang1986longitudinal}
+\citation{benjamini1995controlling}
+\newlabel{tab:excerpts}{{8}{9}{Openings of three traces on the same problem, which all six models answered correctly}{table.caption.28}{}}
+\newlabel{fig:style}{{7}{10}{Style of captured traces. Whiskers show the interquartile range (left panel) and 95\% bootstrap intervals (others). First-person and hedging language are higher in OpenAI's traces, and prompt vocabulary is higher in Anthropic's. Length does not follow vendor}{figure.caption.27}{}}
+\newlabel{fig:moves}{{8}{10}{Share of sentences assigned to each reasoning move. The human row is five after-the-fact rationales (56 sentences)}{figure.caption.30}{}}
+\newlabel{sec:limitations}{{7}{10}{Limitations}{section.7}{}}
+\citation{li2023bird}
+\citation{lei2025spider}
+\citation{chen2024beaver}
+\citation{liu2024survey}
+\citation{turpin2023language,lanham2023measuring}
+\citation{chen2025reasoning}
+\citation{kim2025correlated}
+\citation{gandhi2025cognitive}
+\citation{marjanovic2026thoughtology}
+\citation{zhou2023navigating}
+\bibdata{custom}
+\bibcite{benjamini1995controlling}{{1}{1995}{{Benjamini and Hochberg}}{{}}}
+\bibcite{chen2024beaver}{{2}{2024}{{Chen et~al.}}{{Chen, Yang, Li, Wenz, Zhang, Tatbul, Cafarella, Demiralp, and Stonebraker}}}
+\bibcite{chen2025reasoning}{{3}{2025}{{Chen et~al.}}{{Chen, Benton et~al.}}}
+\bibcite{gandhi2025cognitive}{{4}{2025}{{Gandhi et~al.}}{{Gandhi, Chakravarthy, Singh, Lile, and Goodman}}}
+\bibcite{kim2025correlated}{{5}{2025}{{Kim et~al.}}{{Kim, Garg, Peng, and Garg}}}
+\bibcite{lanham2023measuring}{{6}{2023}{{Lanham et~al.}}{{}}}
+\bibcite{laurer2023building}{{7}{2023}{{Laurer et~al.}}{{Laurer, van Atteveldt, Casas, and Welbers}}}
+\bibcite{lei2025spider}{{8}{2025}{{Lei et~al.}}{{}}}
+\bibcite{li2023bird}{{9}{2023}{{Li et~al.}}{{Li, Hui et~al.}}}
+\bibcite{liang1986longitudinal}{{10}{1986}{{Liang and Zeger}}{{}}}
+\bibcite{liu2024survey}{{11}{2024}{{Liu et~al.}}{{}}}
+\bibcite{marjanovic2026thoughtology}{{12}{2026}{{Marjanovi{\'c} et~al.}}{{Marjanovi{\'c}, Patel et~al.}}}
+\bibcite{monroe2008fightin}{{13}{2008}{{Monroe et~al.}}{{Monroe, Colaresi, and Quinn}}}
+\bibcite{turpin2023language}{{14}{2023}{{Turpin et~al.}}{{Turpin, Michael, Perez, and Bowman}}}
+\bibcite{xiao2024cpack}{{15}{2024}{{Xiao et~al.}}{{Xiao, Liu, Zhang, Muennighoff, Lian, and Nie}}}
+\bibcite{zhou2023navigating}{{16}{2023}{{Zhou et~al.}}{{Zhou, Jurafsky, and Hashimoto}}}
+\bibstyle{acl_natbib}
+\gdef \@abspage@last{12}

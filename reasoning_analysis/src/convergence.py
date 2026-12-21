@@ -73,7 +73,8 @@ def execute_all(master, unescape=False):
     results[(model or 'gold', iid)] = DataFrame or None; outcome_rows = one dict per
     (model, iid) describing how the prediction relates to gold."""
     creds = _mysql_creds()
-    run_of = master.drop_duplicates("model").set_index("model")["run_name"].to_dict()
+    run_col = "run_dir" if "run_dir" in master.columns else "run_name"
+    run_of = master.drop_duplicates("model").set_index("model")[run_col].to_dict()
     unified = dl.FEWSHOT_UNIFIED
 
     results, sql_of, err_of = {}, {}, {}

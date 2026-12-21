@@ -1,3 +1,5 @@
+> **Correction (2026-11-11).** Both vendors' traces are API *summaries*, not raw reasoning: Anthropic is called with `display="summarized"` and OpenAI with `reasoning.summary="auto"`. Where this report says "raw" vs. "summarized" (`is_summary`, `raw_only`), read it as "plain prose" vs. "bold-header bulleted format". That is a difference in output style, not verbatim vs. summarized thinking. Numbers here predate the corrected-label re-run (HTML entities unescaped, Haiku 4.5 re-run at 16k tokens). The current numbers are in `tables/` and `papers/intial_writeup/acl.tex`. Slide figure fig_D still uses as-scored labels.
+
 # Figure guide: the math, the samples, the axes, and the justification
 
 > **Updated 2026-09-26.** Everything was re-run after fixing an apostrophe-normalization bug; Figures 1, 7, 11 and 12 were redrawn; and the move-classifier agreement was corrected (**κ = 0.69, not 0.94** — see Figure 8 and §6). All numbers below come from the new run. The previous version of the figures, tables and reports is in `outputs/archive_20260925/`.

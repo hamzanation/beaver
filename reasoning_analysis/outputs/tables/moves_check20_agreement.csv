@@ -1,0 +1,6 @@
+subset,n,raw_agreement,kappa
+all,20,0.35,0.2550143266475643
+model sentences,16,0.3125,0.2142857142857143
+human sentences,4,0.5,0.33333333333333337
+predicted restate,4,0.5,
+predicted self_correct,2,0.5,

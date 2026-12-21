@@ -1,116 +1,4 @@
 model,instance_id,correct,official_correct,has_reasoning_trace,had_html_entities,error_type,pred_rows,pred_cols,gold_rows,gold_cols,tables,exec_error
-claude-haiku-4-5,dw_104,True,True,True,False,correct,29,4,29,4,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,
-claude-haiku-4-5,dw_1133,False,False,True,False,wrong_values,1,5,1,5,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,
-claude-haiku-4-5,dw_1191,True,True,True,False,correct,5,14,5,14,CIS_COURSE_CATALOG;COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;SIS_SUBJECT_CODE,
-claude-haiku-4-5,dw_1207,False,False,True,False,no_prediction,,,2,3,,no prediction
-claude-haiku-4-5,dw_140,False,False,True,False,wrong_row_count,27,5,19,5,ACADEMIC_TERMS;SUBJECT_SUMMARY,
-claude-haiku-4-5,dw_1414,False,False,True,False,exec_error,,,3,3,SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT,Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 44
-claude-haiku-4-5,dw_1498,False,False,True,False,exec_error,,,1,10,,Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'None' at line 1
-claude-haiku-4-5,dw_1566,False,False,True,False,wrong_values,2121,5,2121,5,FCLT_BUILDING;FCLT_BUILDING_HIST;FCLT_ROOMS,
-claude-haiku-4-5,dw_1570,False,False,True,False,wrong_row_count,32,5,34,5,CIS_COURSE_CATALOG;SIS_DEPARTMENT;SUBJECT_OFFERED_SUMMARY,
-claude-haiku-4-5,dw_1582,False,False,True,False,no_prediction,,,16,7,,no prediction
-claude-haiku-4-5,dw_1616,False,False,True,False,wrong_values,1768,10,1768,10,ACADEMIC_TERMS_ALL;IAP_SUBJECT_DETAIL;LIBRARY_SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_1639,False,False,True,False,wrong_row_count,40,7,20,7,ACADEMIC_TERMS_ALL;ACADEMIC_TERM_PARAMETER;CIS_COURSE_CATALOG;COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,
-claude-haiku-4-5,dw_1679,False,False,True,False,exec_error,,,5,6,SIS_COURSE_DESCRIPTION,Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 9
-claude-haiku-4-5,dw_1737,False,False,True,False,wrong_row_count,2,4,23,4,LIBRARY_SUBJECT_OFFERED;SIS_SUBJECT_CODE;SUBJECT_SUMMARY,
-claude-haiku-4-5,dw_1795,False,False,True,False,no_prediction,,,70,9,,no prediction
-claude-haiku-4-5,dw_1848,False,False,True,False,wrong_row_count,3069,5,2121,5,FCLT_BUILDING;FCLT_BUILDING_HIST;FCLT_ROOMS,
-claude-haiku-4-5,dw_19,True,True,True,False,correct,24,4,24,4,COURSE_CATALOG_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION,
-claude-haiku-4-5,dw_1948,False,False,True,False,wrong_row_count,48,6,71,6,SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT;SUBJECT_OFFERED_SUMMARY,
-claude-haiku-4-5,dw_1970,False,False,True,False,empty_result,0,5,1,5,COURSE_CATALOG_SUBJECT_OFFERED;FCLT_ROOMS;SIS_DEPARTMENT;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_2030,False,False,True,False,wrong_values,50,5,50,5,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT,
-claude-haiku-4-5,dw_2070,False,False,True,False,no_prediction,,,2720,9,,no prediction
-claude-haiku-4-5,dw_2097,True,True,True,False,correct,6,2,6,2,SIS_DEPARTMENT;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_2132,False,False,True,False,wrong_values,1,11,1,11,SIS_DEPARTMENT;STUDENT_DEPARTMENT;SUBJECT_OFFERED_SUMMARY;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_2227,False,False,True,False,wrong_row_count,48,12,1,12,ACADEMIC_TERMS;ACADEMIC_TERM_PARAMETER;COURSE_CATALOG_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_2293,False,False,True,False,no_prediction,,,332,10,,no prediction
-claude-haiku-4-5,dw_232,False,False,True,False,wrong_values,49,3,49,3,TIP_DETAIL;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_2394,False,False,True,False,no_prediction,,,127,6,,no prediction
-claude-haiku-4-5,dw_2443,False,False,True,False,wrong_row_count,24,4,27,4,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_2633,False,False,True,False,wrong_row_count,28,4,50,4,ACADEMIC_TERMS;ACADEMIC_TERM_PARAMETER;SUBJECT_SUMMARY,
-claude-haiku-4-5,dw_2669,True,True,True,False,correct,58,6,58,6,SPACE_SUPERVISOR_USAGE;SPACE_UNIT,
-claude-haiku-4-5,dw_2694,False,False,True,False,empty_result,0,6,270,6,SUBJECT_OFFERED;SUBJECT_OFFERED_SUMMARY;SUBJECT_SUMMARY,
-claude-haiku-4-5,dw_2715,True,True,True,False,correct,140,10,140,10,ACADEMIC_TERMS_ALL;ACADEMIC_TERM_PARAMETER;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_287,False,False,True,False,exec_error,,,66,5,SIS_DEPARTMENT;STUDENT_DEPARTMENT;TIP_SUBJECT_OFFERED,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'dense_rank
-  FROM inner_cte ic
-  CROSS JOIN avg_enrolled ae
-  WHERE ic.NUM_ENROL' at line 26"
-claude-haiku-4-5,dw_2878,False,False,True,False,wrong_row_count,34,2,15,2,SUBJECT_OFFERED_SUMMARY;TIP_DETAIL,
-claude-haiku-4-5,dw_2933,False,False,True,False,wrong_row_count,10,3,154,3,FCLT_ORGANIZATION;SPACE_UNIT,
-claude-haiku-4-5,dw_3148,False,False,True,False,wrong_values,337,6,339,6,ACADEMIC_TERMS;ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;TIP_DETAIL,
-claude-haiku-4-5,dw_3183,False,False,True,False,wrong_row_count,18,2,17,2,SPACE_UNIT;ZPM_ROOMS_LOAD,
-claude-haiku-4-5,dw_323,True,True,True,False,correct,14,2,14,2,LIBRARY_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION;SIS_SUBJECT_CODE,
-claude-haiku-4-5,dw_3298,True,True,True,False,correct,149,10,149,10,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;LIBRARY_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT,
-claude-haiku-4-5,dw_3310,False,False,True,False,exec_error,,,11599,5,,Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 7
-claude-haiku-4-5,dw_3545,False,False,True,False,empty_result,0,11,83,11,ACADEMIC_TERMS;LIBRARY_SUBJECT_OFFERED;STUDENT_DEPARTMENT;SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_3585,False,False,True,False,wrong_row_count,169,7,14,7,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;FCLT_ORGANIZATION;FCLT_ROOMS,
-claude-haiku-4-5,dw_3643,True,True,True,False,correct,1,8,1,8,ACADEMIC_TERMS;SIS_DEPARTMENT;SUBJECT_SUMMARY;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_3778,False,False,True,False,no_prediction,,,1141,8,,no prediction
-claude-haiku-4-5,dw_3847,False,False,True,False,wrong_values,263,9,9534,9,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;SUBJECT_OFFERED_SUMMARY;TIP_DETAIL;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_3862,False,False,True,False,no_prediction,,,2260,7,,no prediction
-claude-haiku-4-5,dw_3868,False,False,True,False,no_prediction,,,871,13,,no prediction
-claude-haiku-4-5,dw_3901,False,False,True,False,exec_error,,,25809,16,CIP;SIS_COURSE_DESCRIPTION;SUBJECT_OFFERED;SUBJECT_OFFERED_SUMMARY;SUBJECT_SUMMARY,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'dense_rank,
-      NULL as total_subjects,
-      NULL as COURSE,
-      NULL as CO' at line 7"
-claude-haiku-4-5,dw_4004,False,False,True,False,no_prediction,,,15881,12,,no prediction
-claude-haiku-4-5,dw_4061,False,False,True,False,exec_error,,,1021,10,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED,Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 22
-claude-haiku-4-5,dw_4072,False,False,True,False,exec_error,,,68,9,CIS_COURSE_CATALOG;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT,Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 14
-claude-haiku-4-5,dw_4101,False,False,True,False,exec_error,,,152,9,FCLT_ORGANIZATION;FCLT_ORG_DLC_KEY;MASTER_DEPT_HIERARCHY;SPACE_UNIT,Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 20
-claude-haiku-4-5,dw_4128,False,False,True,False,wrong_row_count,2,8,95,8,ACADEMIC_TERMS;ACADEMIC_TERM_PARAMETER;SIS_DEPARTMENT;SUBJECT_OFFERED_SUMMARY,
-claude-haiku-4-5,dw_4155,False,False,True,False,exec_error,,,1021,9,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;SIS_SUBJECT_CODE,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'dense_rank
-  FROM inner_cte2
-),
-subq3 AS (
-  WITH inner_cte3 AS (
-    SELECT 
-  ' at line 32"
-claude-haiku-4-5,dw_427,False,False,True,False,wrong_columns,1,5,1,4,SUBJECT_OFFERED_SUMMARY,
-claude-haiku-4-5,dw_4339,False,False,True,False,no_prediction,,,605,16,,no prediction
-claude-haiku-4-5,dw_4349,False,False,True,False,no_prediction,,,14,8,,no prediction
-claude-haiku-4-5,dw_4351,False,False,True,False,exec_error,,,220,11,ACADEMIC_TERMS;LIBRARY_SUBJECT_OFFERED;SIS_DEPARTMENT;SIS_SUBJECT_CODE,Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 42
-claude-haiku-4-5,dw_4374,False,False,True,False,no_prediction,,,157,9,,no prediction
-claude-haiku-4-5,dw_4407,False,False,True,False,no_prediction,,,130080,9,,no prediction
-claude-haiku-4-5,dw_4413,False,False,True,False,no_prediction,,,6,11,,no prediction
-claude-haiku-4-5,dw_4513,False,False,True,False,empty_result,0,12,53,12,ACADEMIC_TERMS;LIBRARY_RESERVE_MATRL_DETAIL;LIBRARY_SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_4522,False,False,True,False,wrong_row_count,430,11,2363,11,ACADEMIC_TERMS;LIBRARY_SUBJECT_OFFERED;SUBJECT_OFFERED_SUMMARY;SUBJECT_SUMMARY;TIP_DETAIL,
-claude-haiku-4-5,dw_4553,False,False,True,False,wrong_columns,1,9,2,8,ACADEMIC_TERMS;ACADEMIC_TERMS_ALL;ACADEMIC_TERM_PARAMETER;SUBJECT_SUMMARY;TIP_DETAIL,
-claude-haiku-4-5,dw_4570,False,False,True,False,no_prediction,,,77493,8,,no prediction
-claude-haiku-4-5,dw_458,False,False,True,False,wrong_row_count,61,3,85,3,FCLT_BUILDING;FCLT_BUILDING_ADDRESS;FCLT_ROOMS,
-claude-haiku-4-5,dw_4588,False,False,True,False,wrong_values,99,6,99,6,FCLT_ORGANIZATION;FCLT_ROOMS;SPACE_SUPERVISOR_USAGE;SPACE_UNIT,
-claude-haiku-4-5,dw_461,True,True,True,False,correct,3,2,3,2,SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT,
-claude-haiku-4-5,dw_4610,False,False,True,False,no_prediction,,,158,6,,no prediction
-claude-haiku-4-5,dw_4691,False,False,True,False,wrong_row_count,293,9,254,9,ACADEMIC_TERMS;SUBJECT_SUMMARY;TIP_DETAIL;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_4725,False,False,True,False,wrong_row_count,162,9,7,9,ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;SUBJECT_OFFERED_SUMMARY;TIP_DETAIL;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_4771,False,False,True,False,wrong_row_count,42,6,37,6,SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT;TIP_DETAIL;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_4876,False,False,True,False,no_prediction,,,1315,11,,no prediction
-claude-haiku-4-5,dw_4961,False,False,True,False,wrong_values,7,6,7,6,ACADEMIC_TERMS;ACADEMIC_TERM_PARAMETER;LIBRARY_SUBJECT_OFFERED;SUBJECT_OFFERED_SUMMARY;SUBJECT_SUMMARY,
-claude-haiku-4-5,dw_5008,False,False,True,False,wrong_values,2,5,2,5,ACADEMIC_TERMS_ALL;ACADEMIC_TERM_PARAMETER;COURSE_CATALOG_SUBJECT_OFFERED;TIP_DETAIL,
-claude-haiku-4-5,dw_5136,False,False,True,False,wrong_values,158,6,158,6,FCLT_ORGANIZATION;MASTER_DEPT_HIERARCHY;SPACE_SUPERVISOR_USAGE;SPACE_UNIT,
-claude-haiku-4-5,dw_5166,True,True,True,False,correct,105,2,105,2,FCLT_ORGANIZATION;FCLT_ROOMS,
-claude-haiku-4-5,dw_5181,False,False,True,False,wrong_values,35,3,35,3,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,
-claude-haiku-4-5,dw_5330,False,False,True,False,wrong_values,1,4,1,4,MIT_STUDENT_DIRECTORY;SIS_DEPARTMENT;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_5361,True,True,True,False,correct,155,4,155,4,FCLT_ORGANIZATION;MASTER_DEPT_HIERARCHY,
-claude-haiku-4-5,dw_5415,False,False,True,False,wrong_values,31,7,31,7,STUDENT_DEPARTMENT;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_5638,False,False,True,False,wrong_row_count,13,4,12,4,ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;TIP_DETAIL,
-claude-haiku-4-5,dw_5668,False,False,True,False,empty_result,0,3,1,3,SIS_ADMIN_DEPARTMENT;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT,
-claude-haiku-4-5,dw_5711,True,True,True,False,correct,1,4,1,4,SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT,
-claude-haiku-4-5,dw_5769,True,True,True,False,correct,1,2,1,2,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;LIBRARY_RESERVE_MATRL_DETAIL,
-claude-haiku-4-5,dw_588,False,False,True,False,wrong_columns,8,4,10,6,ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;LIBRARY_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_625,True,True,True,False,correct,1,3,1,3,SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_649,False,False,True,False,wrong_values,38,8,38,8,LIBRARY_SUBJECT_OFFERED;SIS_DEPARTMENT;SIS_SUBJECT_CODE;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_663,True,True,True,False,correct,25,6,25,6,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;MIT_STUDENT_DIRECTORY;SE_PERSON,
-claude-haiku-4-5,dw_714,False,False,True,False,wrong_row_count,64,6,56,6,ACADEMIC_TERMS;MIT_STUDENT_DIRECTORY;SIS_DEPARTMENT;SUBJECT_SUMMARY,
-claude-haiku-4-5,dw_718,False,False,True,False,wrong_values,24,5,24,5,ACADEMIC_TERMS;ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_752,False,False,True,False,no_prediction,,,35,6,,no prediction
-claude-haiku-4-5,dw_777,False,False,True,False,wrong_values,37,6,37,6,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;TIP_DETAIL;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_779,False,False,True,False,wrong_row_count,24,5,23,5,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_817,False,False,True,False,timeout,,,1325,7,SPACE_DETAIL;SPACE_FLOOR,Timeout exceeded
-claude-haiku-4-5,dw_872,False,False,True,False,wrong_values,5,13,5,13,CIS_COURSE_CATALOG;COURSE_CATALOG_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_942,False,False,True,False,no_prediction,,,1,6,,no prediction
-claude-haiku-4-5,dw_960,False,False,True,False,wrong_row_count,10,3,9,3,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;SUBJECT_OFFERED_SUMMARY,
-claude-haiku-4-5,dw_965,False,False,True,False,wrong_values,1,10,1,10,SIS_DEPARTMENT;STUDENT_DEPARTMENT;SUBJECT_OFFERED_SUMMARY;TIP_SUBJECT_OFFERED,
-claude-haiku-4-5,dw_995,False,False,True,False,wrong_row_count,60,6,101,6,ACADEMIC_TERMS_ALL;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT;TIP_SUBJECT_OFFERED,
 claude-opus-5,dw_104,True,True,True,False,correct,29,4,29,4,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,
 claude-opus-5,dw_1133,True,True,True,False,correct,1,5,1,5,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,
 claude-opus-5,dw_1191,True,True,True,False,correct,5,14,5,14,CIS_COURSE_CATALOG;COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;SIS_SUBJECT_CODE,
@@ -425,7 +313,7 @@ gpt-5.6-luna,dw_4339,False,False,True,False,exec_error,,,605,16,LIBRARY_RESERVE_
         GROUP BY
             ssc.DEPARTMENT_CODE,
             ssc.DEPARTMENT' at line 15"
-gpt-5.6-luna,dw_4349,False,False,True,False,exec_error,,,14,8,ACADEMIC_TERMS;ACADEMIC_TERMS_ALL;LIBRARY_SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '; 0
+gpt-5.6-luna,dw_4349,False,True,True,False,exec_error,,,14,8,ACADEMIC_TERMS;ACADEMIC_TERMS_ALL;LIBRARY_SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '; 0
         GROUP BY
             ata.ACADEMIC_YEAR,
             ata.ACADEMIC_YEA' at line 10"
@@ -453,7 +341,7 @@ gpt-5.6-luna,dw_4588,False,False,True,False,exec_error,,,99,6,FCLT_ORGANIZATION;
           AND fr.ACCESS_LEVEL = 1
         GROUP BY
             fr.MAJOR_US' at line 12"
-gpt-5.6-luna,dw_461,False,False,False,False,exec_error,,,3,2,SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '; 100000
+gpt-5.6-luna,dw_461,False,True,False,False,exec_error,,,3,2,SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '; 100000
       AND sd.DEPARTMENT_NAME &lt;&gt; 'Mathematics'
       AND sd.DEPART' at line 9"
 gpt-5.6-luna,dw_4610,False,False,True,False,wrong_row_count,10,6,158,6,LIBRARY_RESERVE_MATRL_DETAIL;SIS_DEPARTMENT;SIS_SUBJECT_CODE;SUBJECT_OFFERED_SUMMARY;TIP_DETAIL;TIP_SUBJECT_OFFERED,
@@ -467,7 +355,7 @@ gpt-5.6-luna,dw_5136,False,False,True,False,wrong_values,158,6,158,6,FCLT_ORGANI
 gpt-5.6-luna,dw_5166,False,False,False,False,exec_error,,,105,2,FCLT_ORGANIZATION;FCLT_ROOMS,Database Error: 1054 (42S22): Unknown column 'lt' in 'where clause'
 gpt-5.6-luna,dw_5181,True,True,False,False,correct,35,3,35,3,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,
 gpt-5.6-luna,dw_5330,True,True,False,False,correct,1,4,1,4,MIT_STUDENT_DIRECTORY;SIS_DEPARTMENT;TIP_SUBJECT_OFFERED,
-gpt-5.6-luna,dw_5361,False,False,True,False,exec_error,,,155,4,FCLT_ORGANIZATION;MASTER_DEPT_HIERARCHY,Database Error: 1054 (42S22): Unknown column 'lt' in 'where clause'
+gpt-5.6-luna,dw_5361,False,True,True,False,exec_error,,,155,4,FCLT_ORGANIZATION;MASTER_DEPT_HIERARCHY,Database Error: 1054 (42S22): Unknown column 'lt' in 'where clause'
 gpt-5.6-luna,dw_5415,True,True,False,False,correct,31,7,31,7,STUDENT_DEPARTMENT;TIP_SUBJECT_OFFERED,
 gpt-5.6-luna,dw_5638,False,False,False,False,wrong_row_count,10,4,12,4,ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;TIP_DETAIL,
 gpt-5.6-luna,dw_5668,False,False,True,False,empty_result,0,3,1,3,SIS_ADMIN_DEPARTMENT;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT,
@@ -490,7 +378,7 @@ gpt-5.6-luna,dw_752,False,False,False,False,wrong_row_count,34,6,35,6,SIS_COURSE
 gpt-5.6-luna,dw_777,False,False,True,False,wrong_values,37,6,37,6,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;TIP_DETAIL;TIP_SUBJECT_OFFERED,
 gpt-5.6-luna,dw_779,False,False,False,False,wrong_row_count,24,5,23,5,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED,
 gpt-5.6-luna,dw_817,False,False,True,False,empty_result,0,7,1325,7,SPACE_DETAIL;SPACE_FLOOR,
-gpt-5.6-luna,dw_872,False,False,True,False,exec_error,,,5,13,CIS_COURSE_CATALOG;COURSE_CATALOG_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '; 0
+gpt-5.6-luna,dw_872,False,True,True,False,exec_error,,,5,13,CIS_COURSE_CATALOG;COURSE_CATALOG_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '; 0
       AND c.DEPARTMENT_NAME = 'Mathematics'
       AND sd.DEPARTMENT_NAME = '' at line 32"
 gpt-5.6-luna,dw_942,True,True,False,False,correct,1,6,1,6,ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT;SUBJECT_SUMMARY,
@@ -500,7 +388,7 @@ gpt-5.6-luna,dw_995,False,False,True,False,exec_error,,,101,6,ACADEMIC_TERMS_ALL
       AND sd.DEPARTMENT_NAME &lt;&gt; 'Political Science'
       AND sd.DEPAR' at line 15"
 gpt-5.6-sol,dw_104,False,False,True,False,wrong_values,29,4,29,4,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,
-gpt-5.6-sol,dw_1133,False,False,True,False,exec_error,,,1,5,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';&gt; '17'
+gpt-5.6-sol,dw_1133,False,True,True,False,exec_error,,,1,5,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';&gt; '17'
       AND sd.IS_DEGREE_GRANTING = 'Y'
     GROUP BY
         sd.DEPARTM' at line 29"
@@ -510,7 +398,7 @@ gpt-5.6-sol,dw_140,False,False,True,False,exec_error,,,19,5,ACADEMIC_TERMS;SUBJE
       AND ss.DEPARTMENT_NAME = 'Mathematics'
     GROUP BY
         ss.DEPART' at line 10"
-gpt-5.6-sol,dw_1414,False,False,True,False,exec_error,,,3,3,SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '; 100000
+gpt-5.6-sol,dw_1414,False,True,True,False,exec_error,,,3,3,SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '; 100000
           AND d.DEPARTMENT_NAME &lt;&gt; 'Mathematics'
           AND d.' at line 11"
 gpt-5.6-sol,dw_1498,False,False,True,False,exec_error,,,1,10,,Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'None' at line 1
@@ -530,7 +418,7 @@ gpt-5.6-sol,dw_1848,False,False,True,False,exec_error,,,2121,5,FCLT_BUILDING;FCL
     )
     SELECT
         i.buil' at line 57"
-gpt-5.6-sol,dw_19,False,False,False,False,exec_error,,,24,4,COURSE_CATALOG_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';&gt; 'Mathematics'
+gpt-5.6-sol,dw_19,False,True,False,False,exec_error,,,24,4,COURSE_CATALOG_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';&gt; 'Mathematics'
       AND scd.DEPARTMENT &lt;&gt; '18'
     GROUP BY
         ' at line 12"
@@ -627,7 +515,7 @@ gpt-5.6-sol,dw_4339,False,False,True,False,exec_error,,,605,16,LIBRARY_RESERVE_M
         GROUP BY
             ssc.DEPARTMENT_CODE,
             ssc.DEPARTMENT' at line 17"
-gpt-5.6-sol,dw_4349,False,False,False,False,exec_error,,,14,8,ACADEMIC_TERMS;ACADEMIC_TERMS_ALL;LIBRARY_SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '; 0
+gpt-5.6-sol,dw_4349,False,True,False,False,exec_error,,,14,8,ACADEMIC_TERMS;ACADEMIC_TERMS_ALL;LIBRARY_SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '; 0
         GROUP BY
             ata.ACADEMIC_YEAR,
             ata.ACADEMIC_YEA' at line 10"
@@ -662,7 +550,7 @@ gpt-5.6-sol,dw_458,False,False,True,False,exec_error,,,85,3,FCLT_BUILDING;FCLT_B
       AND fb.FCLT_BUILDING_KEY &lt;&gt; 'NW35'
     GROUP B' at line 13"
 gpt-5.6-sol,dw_4588,False,False,True,False,wrong_row_count,50,6,99,6,FCLT_ORGANIZATION;FCLT_ROOMS;SPACE_SUPERVISOR_USAGE;SPACE_UNIT,
-gpt-5.6-sol,dw_461,False,False,False,False,exec_error,,,3,2,SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';&gt; 'Mathematics'
+gpt-5.6-sol,dw_461,False,True,False,False,exec_error,,,3,2,SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';&gt; 'Mathematics'
       AND sd.DEPARTMENT_CODE &lt;&gt; '8'
     GROUP BY
      ' at line 11"
@@ -681,10 +569,10 @@ gpt-5.6-sol,dw_4876,False,False,True,False,exec_error,,,1315,11,FCLT_ORGANIZATIO
 gpt-5.6-sol,dw_4961,True,True,True,False,correct,7,6,7,6,ACADEMIC_TERMS;ACADEMIC_TERM_PARAMETER;LIBRARY_SUBJECT_OFFERED;SUBJECT_OFFERED_SUMMARY;SUBJECT_SUMMARY;TIP_DETAIL,
 gpt-5.6-sol,dw_5008,True,True,True,False,correct,2,5,2,5,ACADEMIC_TERMS_ALL;ACADEMIC_TERM_PARAMETER;COURSE_CATALOG_SUBJECT_OFFERED;TIP_DETAIL,
 gpt-5.6-sol,dw_5136,False,False,True,False,wrong_row_count,69,6,158,6,FCLT_ORGANIZATION;MASTER_DEPT_HIERARCHY;SPACE_SUPERVISOR_USAGE;SPACE_UNIT,
-gpt-5.6-sol,dw_5166,False,False,True,False,exec_error,,,105,2,FCLT_ORGANIZATION;FCLT_ROOMS,Database Error: 1054 (42S22): Unknown column 'lt' in 'where clause'
-gpt-5.6-sol,dw_5181,False,False,False,False,exec_error,,,35,3,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,Database Error: 1054 (42S22): Unknown column 'lt' in 'where clause'
+gpt-5.6-sol,dw_5166,False,True,True,False,exec_error,,,105,2,FCLT_ORGANIZATION;FCLT_ROOMS,Database Error: 1054 (42S22): Unknown column 'lt' in 'where clause'
+gpt-5.6-sol,dw_5181,False,True,False,False,exec_error,,,35,3,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,Database Error: 1054 (42S22): Unknown column 'lt' in 'where clause'
 gpt-5.6-sol,dw_5330,False,False,True,False,wrong_values,1,4,1,4,MIT_STUDENT_DIRECTORY;SIS_DEPARTMENT;TIP_SUBJECT_OFFERED,
-gpt-5.6-sol,dw_5361,False,False,False,False,exec_error,,,155,4,FCLT_ORGANIZATION;MASTER_DEPT_HIERARCHY,Database Error: 1054 (42S22): Unknown column 'lt' in 'where clause'
+gpt-5.6-sol,dw_5361,False,True,False,False,exec_error,,,155,4,FCLT_ORGANIZATION;MASTER_DEPT_HIERARCHY,Database Error: 1054 (42S22): Unknown column 'lt' in 'where clause'
 gpt-5.6-sol,dw_5415,True,True,False,False,correct,31,7,31,7,STUDENT_DEPARTMENT;TIP_SUBJECT_OFFERED,
 gpt-5.6-sol,dw_5638,False,False,True,False,wrong_row_count,5,4,12,4,ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;TIP_DETAIL,
 gpt-5.6-sol,dw_5668,True,True,True,False,correct,1,3,1,3,SIS_ADMIN_DEPARTMENT;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT,
@@ -699,7 +587,7 @@ SELECT
 gpt-5.6-sol,dw_625,False,False,True,False,exec_error,,,1,3,SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '; tso.TIP_SUBJECT_OFFERED_KEY
     WHERE so.OFFER_DEPT_NAME = 'Harvard Cross-Enro' at line 11"
 gpt-5.6-sol,dw_649,False,False,False,False,wrong_values,38,8,38,8,LIBRARY_SUBJECT_OFFERED;SIS_DEPARTMENT;SIS_SUBJECT_CODE;TIP_SUBJECT_OFFERED,
-gpt-5.6-sol,dw_663,False,False,False,False,exec_error,,,25,6,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;MIT_STUDENT_DIRECTORY;SE_PERSON,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';&gt; 'Mathematics'
+gpt-5.6-sol,dw_663,False,True,False,False,exec_error,,,25,6,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;MIT_STUDENT_DIRECTORY;SE_PERSON,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';&gt; 'Mathematics'
     GROUP BY ccso.DEPARTMENT_NAME
 )
 SELECT
@@ -709,7 +597,7 @@ gpt-5.6-sol,dw_714,False,False,True,False,exec_error,,,56,6,ACADEMIC_TERMS;COURS
             sd.DEPARTMENT_CODE,
             sd.' at line 16"
 gpt-5.6-sol,dw_718,False,False,False,False,wrong_values,24,5,24,5,ACADEMIC_TERMS;ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,
-gpt-5.6-sol,dw_752,False,False,False,False,exec_error,,,35,6,SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT;SUBJECT_OFFERED_SUMMARY;TIP_SUBJECT_OFFERED,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';&gt; '7'
+gpt-5.6-sol,dw_752,False,True,False,False,exec_error,,,35,6,SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT;SUBJECT_OFFERED_SUMMARY;TIP_SUBJECT_OFFERED,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';&gt; '7'
     GROUP BY
         sd.DEPARTMENT_CODE,
         sd.DEPARTMENT_NAME
@@ -725,12 +613,12 @@ gpt-5.6-sol,dw_779,False,False,False,False,wrong_row_count,24,5,23,5,ACADEMIC_TE
 gpt-5.6-sol,dw_817,False,False,True,False,empty_result,0,7,1325,7,SPACE_DETAIL;SPACE_FLOOR,
 gpt-5.6-sol,dw_872,True,True,True,False,correct,2,13,5,13,CIS_COURSE_CATALOG;COURSE_CATALOG_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION,
 gpt-5.6-sol,dw_942,True,True,True,False,correct,1,6,1,6,ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT;SUBJECT_SUMMARY,
-gpt-5.6-sol,dw_960,False,False,True,False,exec_error,,,9,3,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;SUBJECT_OFFERED_SUMMARY,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';&gt; '7'
+gpt-5.6-sol,dw_960,False,True,True,False,exec_error,,,9,3,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;SUBJECT_OFFERED_SUMMARY,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';&gt; '7'
     GROUP BY
         sd.DEPARTMENT_CODE,
         sd.DEPARTMENT_NAME
 ),' at line 13"
-gpt-5.6-sol,dw_965,False,False,True,False,exec_error,,,1,10,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;STUDENT_DEPARTMENT;SUBJECT_OFFERED_SUMMARY;TIP_SUBJECT_OFFERED,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';&gt; '7'
+gpt-5.6-sol,dw_965,False,True,True,False,exec_error,,,1,10,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;STUDENT_DEPARTMENT;SUBJECT_OFFERED_SUMMARY;TIP_SUBJECT_OFFERED,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ';&gt; '7'
     GROUP BY
         sis.DEPARTMENT_CODE,
         sis.DEPARTMENT_NAME
@@ -840,3 +728,118 @@ gpt-5.6-terra,dw_942,True,True,True,False,correct,1,6,1,6,ACADEMIC_TERMS_ALL;COU
 gpt-5.6-terra,dw_960,False,False,False,False,wrong_values,9,3,9,3,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;SUBJECT_OFFERED_SUMMARY,
 gpt-5.6-terra,dw_965,True,True,True,False,correct,1,10,1,10,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;STUDENT_DEPARTMENT;SUBJECT_OFFERED_SUMMARY;TIP_SUBJECT_OFFERED,
 gpt-5.6-terra,dw_995,False,False,True,False,wrong_row_count,60,6,101,6,ACADEMIC_TERMS_ALL;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_104,True,True,True,False,correct,29,4,29,4,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,
+claude-haiku-4-5,dw_1133,False,False,True,False,wrong_values,1,5,1,5,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,
+claude-haiku-4-5,dw_1191,True,True,True,False,correct,5,14,5,14,CIS_COURSE_CATALOG;COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;SIS_SUBJECT_CODE,
+claude-haiku-4-5,dw_1207,False,False,True,False,wrong_row_count,24,3,2,3,ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;LIBRARY_RESERVE_MATRL_DETAIL,
+claude-haiku-4-5,dw_140,False,False,True,False,wrong_row_count,27,5,19,5,ACADEMIC_TERMS;SUBJECT_SUMMARY,
+claude-haiku-4-5,dw_1414,True,True,True,False,correct,3,3,3,3,SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT,
+claude-haiku-4-5,dw_1498,False,False,True,False,exec_error,,,1,10,,Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'None' at line 1
+claude-haiku-4-5,dw_1566,False,False,True,False,wrong_values,2121,5,2121,5,FCLT_BUILDING;FCLT_BUILDING_HIST;FCLT_ROOMS,
+claude-haiku-4-5,dw_1570,False,False,True,False,wrong_row_count,32,5,34,5,CIS_COURSE_CATALOG;SIS_DEPARTMENT;SUBJECT_OFFERED_SUMMARY,
+claude-haiku-4-5,dw_1582,False,False,True,False,empty_result,0,7,16,7,CIS_COURSE_CATALOG;COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,
+claude-haiku-4-5,dw_1616,False,False,True,False,wrong_values,1768,10,1768,10,ACADEMIC_TERMS_ALL;IAP_SUBJECT_DETAIL;LIBRARY_SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_1639,False,False,True,False,wrong_row_count,40,7,20,7,ACADEMIC_TERMS_ALL;ACADEMIC_TERM_PARAMETER;CIS_COURSE_CATALOG;COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,
+claude-haiku-4-5,dw_1679,False,False,True,False,wrong_row_count,1,6,5,6,COURSE_CATALOG_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT,
+claude-haiku-4-5,dw_1737,False,False,True,False,wrong_row_count,2,4,23,4,LIBRARY_SUBJECT_OFFERED;SIS_SUBJECT_CODE;SUBJECT_SUMMARY,
+claude-haiku-4-5,dw_1795,False,False,True,False,wrong_row_count,30,9,70,9,COURSE_CATALOG_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_1848,False,False,True,False,wrong_row_count,3069,5,2121,5,FCLT_BUILDING;FCLT_BUILDING_HIST;FCLT_ROOMS,
+claude-haiku-4-5,dw_19,True,True,True,False,correct,24,4,24,4,COURSE_CATALOG_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION,
+claude-haiku-4-5,dw_1948,False,False,True,False,wrong_row_count,64,6,71,6,SIS_COURSE_DESCRIPTION;SUBJECT_OFFERED_SUMMARY,
+claude-haiku-4-5,dw_1970,False,False,True,False,empty_result,0,5,1,5,COURSE_CATALOG_SUBJECT_OFFERED;FCLT_ROOMS;SIS_DEPARTMENT;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_2030,False,False,True,False,wrong_values,50,5,50,5,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT,
+claude-haiku-4-5,dw_2070,False,False,True,False,exec_error,,,2720,9,SIS_DEPARTMENT;SIS_SUBJECT_CODE;SUBJECT_OFFERED_SUMMARY,Database Error: 1235 (42000): This version of MySQL doesn't yet support '<window function>(DISTINCT ..)'
+claude-haiku-4-5,dw_2097,True,True,True,False,correct,6,2,6,2,SIS_DEPARTMENT;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_2132,False,False,True,False,wrong_values,1,11,1,11,SIS_DEPARTMENT;STUDENT_DEPARTMENT;SUBJECT_OFFERED_SUMMARY;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_2227,False,False,True,False,wrong_row_count,48,12,1,12,ACADEMIC_TERMS;ACADEMIC_TERM_PARAMETER;COURSE_CATALOG_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_2293,False,False,True,False,exec_error,,,332,10,LIBRARY_RESERVE_MATRL_DETAIL;STUDENT_DEPARTMENT;TIP_DETAIL;TIP_SUBJECT_OFFERED,Database Error: 1235 (42000): This version of MySQL doesn't yet support '<window function>(DISTINCT ..)'
+claude-haiku-4-5,dw_232,False,False,True,False,wrong_values,49,3,49,3,TIP_DETAIL;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_2394,False,False,True,False,wrong_row_count,21,6,127,6,SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT;TIP_DETAIL;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_2443,False,False,True,False,wrong_row_count,24,4,27,4,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_2633,False,False,True,False,wrong_row_count,28,4,50,4,ACADEMIC_TERMS;ACADEMIC_TERM_PARAMETER;SUBJECT_SUMMARY,
+claude-haiku-4-5,dw_2669,True,True,True,False,correct,58,6,58,6,SPACE_SUPERVISOR_USAGE;SPACE_UNIT,
+claude-haiku-4-5,dw_2694,False,False,True,False,empty_result,0,6,270,6,SUBJECT_OFFERED;SUBJECT_OFFERED_SUMMARY;SUBJECT_SUMMARY,
+claude-haiku-4-5,dw_2715,True,True,True,False,correct,140,10,140,10,ACADEMIC_TERMS_ALL;ACADEMIC_TERM_PARAMETER;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_287,False,False,True,False,exec_error,,,66,5,SIS_DEPARTMENT;STUDENT_DEPARTMENT;TIP_SUBJECT_OFFERED,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'dense_rank
+  FROM inner_cte ic
+  CROSS JOIN avg_enrolled ae
+  WHERE ic.NUM_ENROL' at line 26"
+claude-haiku-4-5,dw_2878,False,False,True,False,wrong_row_count,34,2,15,2,SUBJECT_OFFERED_SUMMARY;TIP_DETAIL,
+claude-haiku-4-5,dw_2933,False,False,True,False,wrong_row_count,10,3,154,3,FCLT_ORGANIZATION;SPACE_UNIT,
+claude-haiku-4-5,dw_3148,False,False,True,False,wrong_values,337,6,339,6,ACADEMIC_TERMS;ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;TIP_DETAIL,
+claude-haiku-4-5,dw_3183,False,False,True,False,wrong_row_count,18,2,17,2,SPACE_UNIT;ZPM_ROOMS_LOAD,
+claude-haiku-4-5,dw_323,True,True,True,False,correct,14,2,14,2,LIBRARY_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION;SIS_SUBJECT_CODE,
+claude-haiku-4-5,dw_3298,True,True,True,False,correct,149,10,149,10,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;LIBRARY_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT,
+claude-haiku-4-5,dw_3310,False,False,True,False,exec_error,,,11599,5,COURSE_CATALOG_SUBJECT_OFFERED;LIBRARY_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION;SIS_SUBJECT_CODE;SUBJECT_OFFERED_SUMMARY,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'dense_rank
+  FROM COURSE_CATALOG_SUBJECT_OFFERED ccso
+  JOIN SIS_COURSE_DESCRIPT' at line 6"
+claude-haiku-4-5,dw_3545,False,False,True,False,empty_result,0,11,83,11,ACADEMIC_TERMS;LIBRARY_SUBJECT_OFFERED;STUDENT_DEPARTMENT;SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_3585,False,False,True,False,wrong_row_count,169,7,14,7,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;FCLT_ORGANIZATION;FCLT_ROOMS,
+claude-haiku-4-5,dw_3643,True,True,True,False,correct,1,8,1,8,ACADEMIC_TERMS;SIS_DEPARTMENT;SUBJECT_SUMMARY;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_3778,False,False,True,False,empty_result,0,8,1141,8,ACADEMIC_TERMS;ACADEMIC_TERM_PARAMETER;COURSE_CATALOG_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT,
+claude-haiku-4-5,dw_3847,False,False,True,False,wrong_values,263,9,9534,9,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;SUBJECT_OFFERED_SUMMARY;TIP_DETAIL;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_3862,False,False,True,False,wrong_row_count,5316,7,2260,7,LIBRARY_SUBJECT_OFFERED;MIT_STUDENT_DIRECTORY;SIS_DEPARTMENT;SUBJECT_OFFERED_SUMMARY;TIP_DETAIL,
+claude-haiku-4-5,dw_3868,False,False,True,False,empty_result,0,13,871,13,LIBRARY_RESERVE_MATRL_DETAIL;SIS_DEPARTMENT;TIP_DETAIL;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_3901,False,False,True,False,exec_error,,,25809,16,CIP;SIS_COURSE_DESCRIPTION;SUBJECT_OFFERED;SUBJECT_OFFERED_SUMMARY;SUBJECT_SUMMARY,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'dense_rank,
+      NULL as total_subjects,
+      NULL as COURSE,
+      NULL as CO' at line 7"
+claude-haiku-4-5,dw_4004,False,False,True,False,exec_error,,,15881,12,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;SIS_COURSE_DESCRIPTION,Database Error: 1054 (42S22): Unknown column 'scd.TOTAL_UNITS' in 'field list'
+claude-haiku-4-5,dw_4061,False,False,True,False,wrong_row_count,644,10,1021,10,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;FCLT_BUILDING;FCLT_ROOMS,
+claude-haiku-4-5,dw_4072,False,False,True,False,wrong_row_count,66,9,68,9,CIS_COURSE_CATALOG;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT;SIS_SUBJECT_CODE,
+claude-haiku-4-5,dw_4101,False,False,True,False,wrong_row_count,124,9,152,9,FCLT_ORGANIZATION;FCLT_ORG_DLC_KEY;MASTER_DEPT_HIERARCHY;SPACE_UNIT,
+claude-haiku-4-5,dw_4128,False,False,True,False,wrong_row_count,2,8,95,8,ACADEMIC_TERMS;ACADEMIC_TERM_PARAMETER;SIS_DEPARTMENT;SUBJECT_OFFERED_SUMMARY,
+claude-haiku-4-5,dw_4155,False,False,True,False,exec_error,,,1021,9,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;SIS_SUBJECT_CODE,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'dense_rank
+  FROM inner_cte2
+),
+subq3 AS (
+  WITH inner_cte3 AS (
+    SELECT 
+  ' at line 32"
+claude-haiku-4-5,dw_427,False,False,True,False,wrong_columns,1,5,1,4,SUBJECT_OFFERED_SUMMARY,
+claude-haiku-4-5,dw_4339,False,False,True,False,wrong_row_count,27542,16,605,16,LIBRARY_RESERVE_MATRL_DETAIL;SIS_COURSE_DESCRIPTION;SUBJECT_OFFERED_SUMMARY;TIP_DETAIL;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_4349,False,False,True,False,wrong_values,14,8,14,8,ACADEMIC_TERMS;ACADEMIC_TERMS_ALL;LIBRARY_SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_4351,False,False,True,False,wrong_row_count,440,11,220,11,ACADEMIC_TERMS;LIBRARY_SUBJECT_OFFERED;SIS_DEPARTMENT;SIS_SUBJECT_CODE,
+claude-haiku-4-5,dw_4374,False,False,True,False,wrong_row_count,54,9,157,9,ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;LIBRARY_RESERVE_MATRL_DETAIL;SIS_COURSE_DESCRIPTION,
+claude-haiku-4-5,dw_4407,False,False,True,False,wrong_row_count,1118,9,130080,9,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;SIS_SUBJECT_CODE,
+claude-haiku-4-5,dw_4413,False,False,True,False,wrong_columns,6,10,6,11,ACADEMIC_TERMS;IAP_SUBJECT_DETAIL;LIBRARY_SUBJECT_OFFERED;TIP_DETAIL,
+claude-haiku-4-5,dw_4513,False,False,True,False,empty_result,0,12,53,12,ACADEMIC_TERMS;LIBRARY_RESERVE_MATRL_DETAIL;LIBRARY_SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_4522,False,False,True,False,wrong_row_count,430,11,2363,11,ACADEMIC_TERMS;LIBRARY_SUBJECT_OFFERED;SUBJECT_OFFERED_SUMMARY;SUBJECT_SUMMARY;TIP_DETAIL,
+claude-haiku-4-5,dw_4553,False,False,True,False,wrong_columns,1,9,2,8,ACADEMIC_TERMS;ACADEMIC_TERMS_ALL;ACADEMIC_TERM_PARAMETER;SUBJECT_SUMMARY;TIP_DETAIL,
+claude-haiku-4-5,dw_4570,True,True,True,False,correct,77493,8,77493,8,CIS_COURSE_CATALOG;MIT_STUDENT_DIRECTORY;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT;SIS_SUBJECT_CODE,
+claude-haiku-4-5,dw_458,False,False,True,False,wrong_row_count,61,3,85,3,FCLT_BUILDING;FCLT_BUILDING_ADDRESS;FCLT_ROOMS,
+claude-haiku-4-5,dw_4588,False,False,True,False,wrong_values,99,6,99,6,FCLT_ORGANIZATION;FCLT_ROOMS;SPACE_SUPERVISOR_USAGE;SPACE_UNIT,
+claude-haiku-4-5,dw_461,True,True,True,False,correct,3,2,3,2,SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT,
+claude-haiku-4-5,dw_4610,False,False,True,False,exec_error,,,158,6,LIBRARY_RESERVE_MATRL_DETAIL;SIS_DEPARTMENT;SIS_SUBJECT_CODE;SUBJECT_OFFERED_SUMMARY;TIP_DETAIL;TIP_SUBJECT_OFFERED,Database Error: 1305 (42000): FUNCTION dw.VAR does not exist
+claude-haiku-4-5,dw_4691,False,False,True,False,wrong_row_count,293,9,254,9,ACADEMIC_TERMS;SUBJECT_SUMMARY;TIP_DETAIL;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_4725,False,False,True,False,wrong_row_count,162,9,7,9,ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;SUBJECT_OFFERED_SUMMARY;TIP_DETAIL;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_4771,False,False,True,False,wrong_row_count,42,6,37,6,SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT;TIP_DETAIL;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_4876,False,False,True,False,wrong_row_count,683,11,1315,11,FCLT_ORGANIZATION;HR_ORG_UNIT;MASTER_DEPT_HIERARCHY;SPACE_UNIT,
+claude-haiku-4-5,dw_4961,False,False,True,False,wrong_values,7,6,7,6,ACADEMIC_TERMS;ACADEMIC_TERM_PARAMETER;LIBRARY_SUBJECT_OFFERED;SUBJECT_OFFERED_SUMMARY;SUBJECT_SUMMARY,
+claude-haiku-4-5,dw_5008,False,False,True,False,wrong_values,2,5,2,5,ACADEMIC_TERMS_ALL;ACADEMIC_TERM_PARAMETER;COURSE_CATALOG_SUBJECT_OFFERED;TIP_DETAIL,
+claude-haiku-4-5,dw_5136,False,False,True,False,wrong_values,158,6,158,6,FCLT_ORGANIZATION;MASTER_DEPT_HIERARCHY;SPACE_SUPERVISOR_USAGE;SPACE_UNIT,
+claude-haiku-4-5,dw_5166,True,True,True,False,correct,105,2,105,2,FCLT_ORGANIZATION;FCLT_ROOMS,
+claude-haiku-4-5,dw_5181,False,False,True,False,wrong_values,35,3,35,3,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT,
+claude-haiku-4-5,dw_5330,False,False,True,False,wrong_values,1,4,1,4,MIT_STUDENT_DIRECTORY;SIS_DEPARTMENT;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_5361,True,True,True,False,correct,155,4,155,4,FCLT_ORGANIZATION;MASTER_DEPT_HIERARCHY,
+claude-haiku-4-5,dw_5415,False,False,True,False,wrong_values,31,7,31,7,STUDENT_DEPARTMENT;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_5638,False,False,True,False,wrong_row_count,13,4,12,4,ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;TIP_DETAIL,
+claude-haiku-4-5,dw_5668,False,False,True,False,empty_result,0,3,1,3,SIS_ADMIN_DEPARTMENT;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT,
+claude-haiku-4-5,dw_5711,True,True,True,False,correct,1,4,1,4,SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT,
+claude-haiku-4-5,dw_5769,True,True,True,False,correct,1,2,1,2,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;LIBRARY_RESERVE_MATRL_DETAIL,
+claude-haiku-4-5,dw_588,False,False,True,False,wrong_columns,8,4,10,6,ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;LIBRARY_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_625,True,True,True,False,correct,1,3,1,3,SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_649,False,False,True,False,wrong_values,38,8,38,8,LIBRARY_SUBJECT_OFFERED;SIS_DEPARTMENT;SIS_SUBJECT_CODE;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_663,True,True,True,False,correct,25,6,25,6,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED;MIT_STUDENT_DIRECTORY;SE_PERSON,
+claude-haiku-4-5,dw_714,False,False,True,False,wrong_row_count,64,6,56,6,ACADEMIC_TERMS;MIT_STUDENT_DIRECTORY;SIS_DEPARTMENT;SUBJECT_SUMMARY,
+claude-haiku-4-5,dw_718,False,False,True,False,wrong_values,24,5,24,5,ACADEMIC_TERMS;ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_752,False,False,True,False,exec_error,,,35,6,SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT;SUBJECT_OFFERED_SUMMARY;TIP_SUBJECT_OFFERED,"Database Error: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'OUTER JOIN subq2 ON subq1.DEPARTMENT_NAME = subq2.DEPARTMENT_NAME
+ORDER BY COALE' at line 39"
+claude-haiku-4-5,dw_777,False,False,True,False,wrong_values,37,6,37,6,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;TIP_DETAIL;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_779,False,False,True,False,wrong_row_count,24,5,23,5,ACADEMIC_TERMS;COURSE_CATALOG_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_817,False,False,True,False,timeout,,,1325,7,SPACE_DETAIL;SPACE_FLOOR,Timeout exceeded
+claude-haiku-4-5,dw_872,False,False,True,False,wrong_values,5,13,5,13,CIS_COURSE_CATALOG;COURSE_CATALOG_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_942,True,True,True,False,correct,1,6,1,6,ACADEMIC_TERMS_ALL;COURSE_CATALOG_SUBJECT_OFFERED;SIS_ADMIN_DEPARTMENT;SIS_DEPARTMENT;SUBJECT_SUMMARY,
+claude-haiku-4-5,dw_960,False,False,True,False,wrong_row_count,10,3,9,3,COURSE_CATALOG_SUBJECT_OFFERED;SIS_DEPARTMENT;SUBJECT_OFFERED_SUMMARY,
+claude-haiku-4-5,dw_965,False,False,True,False,wrong_values,1,10,1,10,SIS_DEPARTMENT;STUDENT_DEPARTMENT;SUBJECT_OFFERED_SUMMARY;TIP_SUBJECT_OFFERED,
+claude-haiku-4-5,dw_995,False,False,True,False,wrong_row_count,60,6,101,6,ACADEMIC_TERMS_ALL;SIS_COURSE_DESCRIPTION;SIS_DEPARTMENT;TIP_SUBJECT_OFFERED,

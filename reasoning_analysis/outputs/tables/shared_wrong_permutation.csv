@@ -1,0 +1,3 @@
+models,same_vendor_rate,cross_vendor_rate,same_vendor_pairs,cross_vendor_pairs,observed_diff,null_mean,null_p95,p_one_sided,n_perm
+"claude-haiku-4-5,claude-opus-5,claude-sonnet-5,gpt-5.6-luna,gpt-5.6-sol,gpt-5.6-terra",0.3303834808259587,0.25,339,484,0.0803834808259587,-8.592047004468322e-05,0.0361911800936191,0.0001999600079984003,5000
+"claude-opus-5,claude-sonnet-5,gpt-5.6-luna,gpt-5.6-sol,gpt-5.6-terra",0.40585774058577406,0.2857142857142857,239,322,0.12014345487148836,0.0002000714521094058,0.050547166833271984,0.0003999200159968006,5000

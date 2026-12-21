@@ -21,6 +21,7 @@ Scope, per Phase 0 findings/decisions with the user (2026-09):
 import csv
 import json
 import math
+import os
 from collections import defaultdict
 from pathlib import Path
 
@@ -33,17 +34,35 @@ HUMAN_DIR = REPO_ROOT / "example_prompts" / "manual_reasoning.json"
 # Pre-reasoning-instrumentation runs -- confirmed out of scope for this analysis.
 EXCLUDED_MODELS = {"gpt-5.4-mini", "gpt-5.5", "claude-sonnet-4-5"}
 
+# Which correctness labels to use (decided with the user 2026-11-11: "corrected" is official).
+#   corrected  -> summary_ex_acc_sanitized.json (HTML entities unescaped, bare "None" = empty)
+#                 and the Haiku 4.5 max_tokens=16384 re-run replaces the truncated 20260901 run.
+#   as_scored  -> the original summary_ex_acc.json and original runs (pre-2026-11 behaviour).
+LABELS = os.environ.get("BEAVER_LABELS", "corrected")
+if LABELS not in ("corrected", "as_scored"):
+    raise ValueError(f"BEAVER_LABELS must be 'corrected' or 'as_scored', got {LABELS!r}")
+SUMMARY_FILE = "summary_ex_acc_sanitized.json" if LABELS == "corrected" else "summary_ex_acc.json"
+# Re-runs that supersede a top-level run of the same model under corrected labels.
+HARNESS_FIX_DIR = FEWSHOT_UNIFIED / "20261009_harness_fix"
+
 
 def discover_run_dirs():
-    """Every fewshot run dir that has both summary_ex_acc.json and a reasoning/ dir."""
+    """Every fewshot run dir that has both a summary (per LABELS) and a reasoning/ dir.
+    Under corrected labels, a run in 20261009_harness_fix/ replaces any top-level run of
+    the same model."""
     dirs = []
     if not FEWSHOT_UNIFIED.exists():
         return dirs
-    for d in sorted(FEWSHOT_UNIFIED.iterdir()):
-        if not d.is_dir():
-            continue
-        if (d / "summary_ex_acc.json").exists() and (d / "reasoning").exists():
+    candidates = [d for d in sorted(FEWSHOT_UNIFIED.iterdir()) if d.is_dir()]
+    fixes = []
+    if LABELS == "corrected" and HARNESS_FIX_DIR.exists():
+        fixes = [d for d in sorted(HARNESS_FIX_DIR.iterdir()) if d.is_dir()]
+    for d in candidates + fixes:
+        if (d / SUMMARY_FILE).exists() and (d / "reasoning").exists():
             dirs.append(d)
+    if fixes:
+        fixed_models = {_model_name_for_run(d) for d in dirs if d.parent == HARNESS_FIX_DIR}
+        dirs = [d for d in dirs if d.parent == HARNESS_FIX_DIR or _model_name_for_run(d) not in fixed_models]
     return dirs
 
 
@@ -147,7 +166,7 @@ def _model_name_for_run(run_dir):
     reasoning_files = list((run_dir / "reasoning").glob("*.json"))
     if reasoning_files:
         return json.loads(reasoning_files[0].read_text(encoding="utf-8")).get("model")
-    summary = json.load(open(run_dir / "summary_ex_acc.json"))
+    summary = json.load(open(run_dir / SUMMARY_FILE))
     if summary["details"]:
         return summary["details"][0].get("usage", {}).get("model")
     return None
@@ -168,7 +187,7 @@ def load_model_instances(sample=None):
     for d in in_scope_dirs:
         model = run_model[d]
         run_name = d.name
-        summary = json.load(open(d / "summary_ex_acc.json"))
+        summary = json.load(open(d / SUMMARY_FILE))
         reasoning_dir = d / "reasoning"
 
         details = summary["details"]
@@ -201,6 +220,7 @@ def load_model_instances(sample=None):
                 "size_tier": tier_of.get(model),
                 "log_output_price": log_price_of.get(model),
                 "run_name": run_name,
+                "run_dir": str(d.relative_to(FEWSHOT_UNIFIED)),
                 "dataset": usage_record.get("dataset"),
                 "setting": usage_record.get("setting"),
                 "correct": bool(det.get("match")),

@@ -15,6 +15,56 @@ If you find our data, code, or the paper helpful, please cite the paper:
 }
 ```
 
+## Quickstart (Few-shot on `dw`)
+
+The full setup is described below. This is the shortest path from a fresh clone to scored results. Everything runs from a bash shell (on Windows, use Git Bash or WSL so `run.sh` works).
+
+**One-time setup** (details in [Getting Started](#getting-started)):
+1. Create the Python environment and install `eval/requirements.txt` ([Environment](#environment)).
+2. Create `.env` at the repo root with your API key(s) and MySQL credentials ([Credentials](#credentials-env-file)).
+3. Request access to the gated dataset on Hugging Face, run `huggingface-cli login`, then download the questions and tables from the **repo root**: `python data/download_hf.py`.
+4. Install MySQL 8+ and load the `dw` database ([MySQL database](#mysql-database)). You only need this for step 2 below.
+5. *(Setting 0 only)* Run [table retrieval](#table-retrieval). Settings 1 and 2 give the model the gold tables, so they skip this step.
+
+**The three commands:**
+```bash
+# 1. Run the benchmark (generates SQL). Drop --limit for the full 100-question sample.
+cd eval/fewshot
+./run.sh --model gpt-5-mini --dataset dw --setting 2 --limit 5
+
+# The run name is the last folder printed under "Results saved to:", e.g.
+# gpt-5-mini-beaver-dw-setting2-log-20261221-101500
+cd ..
+RUN=unified-output/fewshot/<run_name>
+
+# 2. Score execution accuracy (needs MySQL running with the dw database loaded)
+python evaluate_ex_acc.py --dataset dw --input_dir $RUN
+
+# 3. Score the five subtasks (LLM-as-judge, no MySQL needed, costs API calls)
+python evaluate_subtasks.py --dataset dw --model gpt-5-mini --input_dir $RUN
+```
+
+Outputs: `$RUN/summary_ex_acc.json` and `$RUN/summary_subtasks.json`, plus per-question judgments in `$RUN/subtask_eval/`.
+
+**What each step needs:**
+
+| Step | API key | MySQL | Hugging Face data | GPU |
+|---|---|---|---|---|
+| `download_hf.py` | – | – | access + login | – |
+| `retrieve.py` (setting 0 only) | only with `--embed_provider openrouter` | – | yes | with `--embed_provider local` |
+| `run.sh` Few-shot / DIN-SQL / DAIL-SQL | yes | – | yes | – |
+| `run.sh` ReFoRCE | yes | **yes** (it runs SQL while generating) | yes | – |
+| `evaluate_ex_acc.py` | – | **yes** | yes | – |
+| `evaluate_subtasks.py` | yes (judge model) | – | yes (`dev.json`) | – |
+
+So you can generate SQL and score subtasks without MySQL, but you cannot get execution accuracy without it.
+
+**Useful flags:**
+- `run.sh --limit N` runs only the first N questions, a cheap smoke test. `--ids_file` restricts the run to a list of question ids, and `--tag` adds a label to the run name.
+- `evaluate_subtasks.py --limit N` judges only the first N SQLs. `--num_workers` (default 40) lowers parallelism if you hit rate limits.
+- `evaluate_ex_acc.py --sanitize --output_name summary_ex_acc_sanitized.json` unescapes HTML entities (`&lt;`, `&gt;`) that some models emit in their SQL. It writes a separate summary and leaves the original alone. `evaluate_subtasks.py --unescape --out_name <name>` does the same for subtask scoring.
+- Before a full run on a new model, you can run the 15-question pre-test by hand ([eval/pretest/README.md](eval/pretest/README.md)).
+
 ## Repository Structure
 
 ```
@@ -42,18 +92,26 @@ All API keys and MySQL credentials are managed through a single `.env` file at t
 
 The `.env` file should contain:
 ```
-# LLM API Keys
+# LLM API Keys (only the ones for the models you use)
 OPENAI_API_KEY=xxx
+ANTHROPIC_API_KEY=xxx
 OPENROUTER_API_KEY=xxx
 
 # MySQL Credentials (shared across all databases)
 MYSQL_HOST=localhost
 MYSQL_USER=root
 MYSQL_PASSWORD=xxx
+# MYSQL_PORT=3306
 ```
 
+`.env` is gitignored. Never commit it.
+
 ### Data Pre-processing
-Our [gated dataset](https://huggingface.co/collections/beaverbench/beaver-dataset) is hoted on Hugging Face. You must be **authenticated** to access it, which means logging in through your CLI.
+Our [gated dataset](https://huggingface.co/collections/beaverbench/beaver-dataset) is hosted on Hugging Face. The questions, tables and databases are **not** in this repository (only the few-shot `example.json` files are). To get them:
+
+1. Open the dataset pages ([beaver-query](https://huggingface.co/datasets/beaverbench/beaver-query), [beaver-table](https://huggingface.co/datasets/beaverbench/beaver-table)) and request access with your Hugging Face account.
+2. Create an access token on Hugging Face and log in: `huggingface-cli login`.
+3. From the **repo root** (the script writes to `./data`), run:
 
 ```bash
 python data/download_hf.py --sample [sample_size]
@@ -64,9 +122,32 @@ For each of the four datasets (`dw`, `nova`, `neutron`, `dw_real`), this script 
 * `dev_tables.json`: The full set of tables.
 * `dev_sampled.json`: A sampled subset of questions of size `sample_size` (default `100`) since running on the full dataset can be computationally expensive
 
-You should also follow the instruction [here](https://huggingface.co/datasets/beaverbench/beaver-table#getting-started) to setup the MySQL databases.
+The sample uses a fixed seed (77), so the default 100-question sample is the same on every machine. Our reported `dw` results and the pre-test ids use this sample. If you pass a different `--sample`, you get a different set of questions.
+
+To look at a few questions without writing code, open `data/dw/dev_sampled.json` after the download. Each entry has the question, the gold SQL, and the annotations used as hints and for subtask scoring (`tables`, `column_mapping`, `join_keys`, `domain_knowledge`, `sub_questions`, `sub_sqls`). [`data/dw/example.json`](data/dw/example.json) shows the same format and is already in the repo.
+
+### MySQL database
+
+Execution accuracy runs the gold SQL and the generated SQL against a real MySQL database, so `evaluate_ex_acc.py` (and the ReFoRCE method) need MySQL. Generating SQL with the other methods and subtask scoring do not.
+
+Follow the instructions [here](https://huggingface.co/datasets/beaverbench/beaver-table#getting-started) to download the database dumps. The dumps use the `utf8mb4_0900_ai_ci` collation, so you need **MySQL 8.0 or newer**. Each dump creates its own database (for example, `dw.sql` starts with `CREATE DATABASE dw;`), so loading one is:
+
+```bash
+mysql -u root -p < data/beaver_db/dw.sql
+```
+
+If you don't want to install MySQL, Docker works too:
+
+```bash
+docker run -d --name beaver-mysql -e MYSQL_ROOT_PASSWORD=xxx -p 3306:3306 mysql:8.0
+docker exec -i beaver-mysql mysql -uroot -pxxx < data/beaver_db/dw.sql
+```
+
+The database name is the dataset name, except `dw_real`, which uses the `dw` database. Use the same host, user and password in `.env`. `evaluate_ex_acc.py` checks the connection first and stops with an error if it can't connect.
 
 ### Table retrieval
+Table retrieval is only needed for `setting=0`. Settings 1 and 2 give the model the gold tables. Run it from the **repo root**.
+
 The following command applies a retrieve-then-rerank pipeline to retrieve tables in `dev_tables.json` that are semantically relevant to questions in `dev_sampled.json`, guiding downstream text-to-SQL generation. The pipeline uses a dense embedding model `embed_model` for retrieval and an optional reranker model `rerank_model` for improved ordering. If `rerank_model` is omitted, the pipeline performs retrieval only, without the reranking step.
 
 ```
@@ -116,7 +197,7 @@ conda activate beaver-eval
 
 # Using `venv`
 python3 -m venv beaver-eval
-source beaver-eval/bin/activate
+source beaver-eval/bin/activate        # Windows (Git Bash): source beaver-eval/Scripts/activate
 
 pip install -r requirements.txt
 
@@ -127,7 +208,7 @@ python -m spacy download en_core_web_sm
 
 ### SQL generation
 
-All methods can be executed using the `run.sh` script in their respective folders.
+All methods can be executed using the `run.sh` script in their respective folders. Each run writes raw logs to `eval/[method]/output/` and a unified copy (`generated/`, `gold/`, `usage/`) to `eval/unified-output/[method]/[run_name]/`, which is what the evaluation scripts read.
 ```bash
 cd eval/[method]
 ./run.sh --model [model] --dataset [dataset] --setting {0,1,2}
@@ -172,6 +253,8 @@ python evaluate_ex_acc.py --dataset [dataset] --input_dir unified-output/[method
 
 ### Subtask evaluation
 We assess five subtasks: multi-table retrieval, join key detection, column mapping, domain knowledge extraction, and query decomposition.
+
+Run it from `eval/` (it reads `../data/[dataset]/dev.json` and `../.env`). It does not need MySQL.
 
 For each subtask (except query decomposition), we compare information extracted from the generated SQL (using a specified LLM `model`) with annotated information from the gold SQL. Query decomposition is evaluated via LLM-as-a-judge: the `model` scores how closely the structure of the generated SQL matches the gold query’s decomposition based on human‑designed rubrics.
 
